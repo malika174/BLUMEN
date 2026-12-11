@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLUMEN — Flower Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #e8bfc5;
+  --rose: #b97883;
+  --cream: #fffaf7;
+  --dark: #403436;
+  --soft: #f8e9e9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+header {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f0e2df;
+}
+.logo {
+  font: 500 34px 'Playfair Display', serif;
+  letter-spacing: 7px;
+}
+nav { display: flex; gap: 28px; }
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 13px;
+}
+.cart-button {
+  border: 1px solid var(--rose);
+  background: transparent;
+  padding: 11px 18px;
+  cursor: pointer;
+  color: var(--dark);
+}
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f7e9e8;
+}
+.hero-copy {
+  padding: 100px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--rose);
+  margin-bottom: 24px;
+}
+h1 {
+  font: 400 clamp(48px, 6vw, 76px) 'Playfair Display', serif;
+  line-height: 1.12;
+}
+.hero-copy p {
+  max-width: 390px;
+  margin: 25px 0 32px;
+  line-height: 1.8;
+  color: #78696b;
+}
+.primary {
+  display: inline-block;
+  width: fit-content;
+  padding: 15px 28px;
+  background: var(--rose);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border: 0;
+  cursor: pointer;
+}
+.hero-image {
+  min-height: 450px;
+  background: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200') center/cover;
+}
+.section {
+  padding: 85px 7%;
+}
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+.section-heading h2 {
+  font: 400 42px 'Playfair Display', serif;
+  margin-bottom: 12px;
+}
+.section-heading p { color: #8b7779; font-size: 13px; }
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+.filters button {
+  border: 1px solid #e6d3d2;
+  padding: 9px 17px;
+  background: transparent;
+  color: var(--dark);
+  cursor: pointer;
+}
+.filters button.active,
+.filters button:hover {
+  background: var(--rose);
+  color: white;
+  border-color: var(--rose);
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 18px;
+}
+.product { background: white; }
+.product img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  background: var(--soft);
+}
+.product-info { padding: 17px 15px 20px; }
+.product h3 {
+  font: 400 21px 'Playfair Display', serif;
+}
+.product p {
+  font-size: 12px;
+  color: #8b7779;
+  margin: 7px 0 13px;
+}
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price { font-size: 14px; font-weight: 600; }
+.add {
+  border: 0;
+  background: var(--soft);
+  color: var(--rose);
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.add:hover { background: var(--rose); color: white; }
+.about {
+  background: #f7e9e8;
+  text-align: center;
+  padding: 90px 20px;
+}
+.about h2 {
+  font: 400 42px 'Playfair Display', serif;
+  margin-bottom: 20px;
+}
+.about p {
+  max-width: 570px;
+  margin: auto;
+  color: #78696b;
+  line-height: 1.9;
+}
+footer {
+  padding: 40px 7%;
+  text-align: center;
+  font-size: 12px;
+  color: #8b7779;
+}
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: min(400px, 100%);
+  height: 100vh;
+  background: white;
+  z-index: 10;
+  padding: 28px;
+  box-shadow: -10px 0 30px #00000012;
+  transition: right .3s;
+  overflow-y: auto;
+}
+.cart-panel.open { right: 0; }
+.cart-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+.cart-head h2 { font: 30px 'Playfair Display', serif; }
+.close {
+  background: none;
+  border: 0;
+  font-size: 25px;
+  cursor: pointer;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+.quantity button {
+  border: 1px solid #ead8d8;
+  background: white;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.cart-total {
+  margin: 25px 0;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.checkout {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  background: var(--rose);
+  color: white;
+  cursor: pointer;
+}
+@media(max-width: 900px) {
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { min-height: 350px; }
+}
+@media(max-width: 560px) {
+  header { padding: 18px 5%; }
+  nav { display: none; }
+  .logo { font-size: 27px; }
+  .section { padding: 60px 5%; }
+  .products { gap: 18px 10px; }
+  .product img { height: 190px; }
+  .product-info { padding: 12px 9px; }
+  .product h3 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BLUMEN</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#shop">FLOWERS</a>
+    <a href="#about">OUR STORY</a>
+  </nav>
+  <button class="cart-button" onclick="toggleCart()">
+    BAG (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">THE ART OF FLOWERS</div>
+    <h1>Flowers for<br>every feeling.</h1>
+    <p>Thoughtfully arranged blooms, made to turn ordinary moments into something beautiful.</p>
+    <a class="primary" href="#shop">DISCOVER OUR COLLECTION</a>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-heading">
+    <div class="eyebrow">CURATED WITH LOVE</div>
+    <h2>Our Flower Collection</h2>
+    <p>Beautiful blooms for life's little moments.</p>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="filterProducts('all',this)">All flowers</button>
+    <button onclick="filterProducts('romantic',this)">Romantic</button>
+    <button onclick="filterProducts('classic',this)">Classic</button>
+    <button onclick="filterProducts('seasonal',this)">Seasonal</button>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">A LITTLE ABOUT US</div>
+  <h2>Made to make you feel.</h2>
+  <p>At BLUMEN, we believe flowers are more than a gift. They are a language of love, gratitude and celebration. Every bouquet is thoughtfully selected to bring a little more beauty into your day.</p>
+</section>
+
+<footer>
+  <div class="logo">BLUMEN</div>
+  <p style="margin-top:12px">A flower for every feeling.</p>
+  <p style="margin-top:20px">© 2026 BLUMEN Flower Boutique</p>
+</footer>
+
+<div class="cart-panel" id="cart">
+  <div class="cart-head">
+    <h2>Your Bag</h2>
+    <button class="close" onclick="toggleCart()">×</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="cart-total">
+    <span>Subtotal</span>
+    <span id="cart-total">£0</span>
+  </div>
+  <button class="checkout" onclick="checkout()">CONTINUE</button>
+  <p style="font-size:11px;color:#999;margin-top:15px;line-height:1.6">
+    Demo checkout only. No payment or personal information is collected.
+  </p>
+</div>
+
+<script>
+const flowers = [
+  {name:"Pink Roses",price:35,category:"romantic",desc:"A timeless expression of love.",img:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=700"},
+  {name:"White Tulips",price:28,category:"classic",desc:"Soft, elegant and effortlessly chic.",img:"https://images.unsplash.com/photo-1520763185298-1b434c919102?w=700"},
+  {name:"Peonies",price:45,category:"romantic",desc:"Lush petals and delicate beauty.",img:"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700"},
+  {name:"Sunflowers",price:25,category:"seasonal",desc:"A little sunshine in every stem.",img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"},
+  {name:"White Lilies",price:32,category:"classic",desc:"Graceful blooms with a pure touch.",img:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700"},
+  {name:"Carnations",price:22,category:"classic",desc:"Delicate flowers with lasting charm.",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"},
+  {name:"Gerberas",price:24,category:"seasonal",desc:"Bright colours and joyful energy.",img:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700"},
+  {name:"White Orchids",price:50,category:"classic",desc:"Sculptural elegance and quiet luxury.",img:"https://images.unsplash.com/photo-1566944928968-7f7f9b4f3f8b?w=700"},
+  {name:"Daisies",price:20,category:"seasonal",desc:"Simple, sweet and full of sunshine.",img:"https://images.unsplash.com/photo-1531058020387-3be344556be6?w=700"},
+  {name:"Ranunculus",price:38,category:"romantic",desc:"Layers of soft, delicate petals.",img:"https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=700"}
+];
+
+let cart = {};
+
+function renderProducts(category="all") {
+  const filtered = flowers.filter(f => category==="all" || f.category===category);
+  document.getElementById("products").innerHTML = filtered.map(f => `
+    <article class="product">
+      <img src="${f.img}" alt="${f.name}" loading="lazy">
+      <div class="product-info">
+        <h3>${f.name}</h3>
+        <p>${f.desc}</p>
+        <div class="product-bottom">
+          <span class="price">£${f.price} <small>/ 10 stems</small></span>
+          <button class="add" onclick="addToCart('${f.name}')">ADD +</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function filterProducts(category,button) {
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderProducts(category);
+}
+
+function addToCart(name) {
+  cart[name] = (cart[name] || 0) + 1;
+  renderCart();
+}
+
+function changeQty(name,amount) {
+  cart[name] += amount;
+  if(cart[name] <= 0) delete cart[name];
+  renderCart();
+}
+
+function renderCart() {
+  const entries = Object.entries(cart);
+  let total = 0;
+  document.getElementById("cart-items").innerHTML = entries.map(([name,qty]) => {
+    const flower = flowers.find(f=>f.name===name);
+    total += flower.price * qty;
+    return `<div class="cart-item">
+      <div><strong>${name}</strong><br>£${flower.price} × ${qty}</div>
+      <div class="quantity">
+        <button onclick="changeQty('${name}',-1)">−</button>
+        ${qty}
+        <button onclick="changeQty('${name}',1)">+</button>
+      </div>
+    </div>`;
+  }).join("") || "<p>Your bag is empty.</p>";
+
+  document.getElementById("cart-total").textContent = "£"+total;
+  document.getElementById("cart-count").textContent =
+    entries.reduce((sum,[,qty])=>sum+qty,0);
+}
+
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("open");
+}
+
+function checkout() {
+  alert("Thank you for visiting BLUMEN! This is a demo store. Checkout is not available yet.");
+}
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
